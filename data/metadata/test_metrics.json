@@ -1,0 +1,17 @@
+{
+  "evaluation_split": "test",
+  "threshold": 0.5,
+  "test_transactions": 19297,
+  "test_fraud_count": 386,
+  "test_fraud_rate": 0.020003109291599732,
+  "average_precision": 0.29981962610549034,
+  "roc_auc": 0.6930664856898541,
+  "precision": 0.5384615384615384,
+  "recall": 0.27202072538860106,
+  "f1": 0.3614457831325301,
+  "true_positives": 105,
+  "false_positives": 90,
+  "false_negatives": 281,
+  "true_negatives": 18821,
+  "flagged_transactions": 195
+}

@@ -1,0 +1,23 @@
+{
+  "model": "LogisticRegression",
+  "class_weight": "balanced",
+  "random_state": 42,
+  "training_rows": 76463,
+  "validation_rows": 19250,
+  "feature_columns": [
+    "TX_AMOUNT",
+    "TX_HOUR",
+    "TX_DAY_OF_WEEK",
+    "TX_IS_WEEKEND",
+    "CUSTOMER_PREV_TX_COUNT",
+    "CUSTOMER_PREV_AMOUNT_MEAN",
+    "CUSTOMER_SECONDS_SINCE_PREV_TX",
+    "TERMINAL_PREV_TX_COUNT",
+    "TERMINAL_PREV_AMOUNT_MEAN",
+    "TERMINAL_SECONDS_SINCE_PREV_TX"
+  ],
+  "validation_average_precision": 0.3035144035340291,
+  "validation_roc_auc": 0.6738685034631586,
+  "evaluation_threshold": 0.5,
+  "test_split_used": false
+}

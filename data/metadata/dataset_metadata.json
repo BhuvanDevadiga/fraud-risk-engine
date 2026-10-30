@@ -1,0 +1,17 @@
+{
+    "dataset_name": "fraud-risk-engine-simulated",
+    "dataset_version": "0.1.0",
+    "source": "Fraud Detection Handbook simulator",
+    "source_repository": "https://github.com/Fraud-Detection-Handbook/fraud-detection-handbook",
+    "customers": 2000,
+    "terminals": 5000,
+    "days": 30,
+    "start_date": "2018-04-01",
+    "radius": 5,
+    "customer_random_state": 0,
+    "terminal_random_state": 1,
+    "transaction_count": 115010,
+    "fraud_count": 1453,
+    "fraud_rate": 0.012633684027475871,
+    "generated_at_utc": "2026-10-08T07:20:30.627767+00:00"
+}

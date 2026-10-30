@@ -1,0 +1,42 @@
+@'
+# Python environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Generated datasets
+data/raw/*.csv
+data/processed/
+
+# Model artifacts required for CI
+/models/*
+!/models/
+!/models/model_registry.json
+!/models/best_validation_candidate.joblib
+
+# Reference repository (kept separate from our project)
+fraud-detection-handbook/
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Testing and linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+'@ | Set-Content -Path .gitignore -Encoding utf8
+
