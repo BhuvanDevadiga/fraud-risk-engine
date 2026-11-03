@@ -4,11 +4,16 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.models.predict import FraudPredictor
 from src.services.online_prediction import OnlineFraudService
+from uuid import UUID
 
+from fastapi import Depends
+from sqlalchemy.orm import Session
+
+from src.db.database import get_db
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -47,14 +52,21 @@ class TransactionFeatures(BaseModel):
         allow_inf_nan=False
     )
 
-
 class RawTransaction(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    TRANSACTION_ID: UUID
     CUSTOMER_ID: int
     TERMINAL_ID: int
     TX_AMOUNT: float = Field(gt=0, allow_inf_nan=False)
     TX_DATETIME: datetime
+
+    @field_validator("TX_DATETIME")
+    @classmethod
+    def validate_timezone(cls, value: datetime) -> datetime:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("TX_DATETIME must include a timezone.")
+        return value
 
 
 @app.get("/health")
@@ -79,7 +91,10 @@ def predict(features: TransactionFeatures):
 
 
 @app.post("/predict-online")
-def predict_online(transaction: RawTransaction):
+def predict_online(
+    transaction: RawTransaction,
+    db: Session = Depends(get_db),
+):
     service = getattr(app.state, "online_fraud_service", None)
 
     if service is None:
@@ -89,6 +104,6 @@ def predict_online(transaction: RawTransaction):
         )
 
     try:
-        return service.predict(transaction.model_dump())
+        return service.predict(transaction.model_dump(), db)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
